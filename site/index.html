@@ -49,7 +49,18 @@ nav .rev{grid-column:11/13;text-align:right}
 .cta a{border-bottom:1px solid var(--charcoal);padding-bottom:2px}
 .cta a.soft{border-color:var(--rule);color:var(--graphite)}
 .strip{border-top:1px solid var(--charcoal);padding-top:2px}
-#lifeline{display:block;width:100%;height:68px;overflow:visible}
+.tl{list-style:none;margin:0;padding:0 calc(100% / 26);display:grid;grid-template-columns:repeat(12,1fr);position:relative;height:236px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--charcoal)}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--charcoal);border:1.2px solid var(--charcoal);box-sizing:border-box;z-index:1}
+.tl li.future::before{background:var(--ivory)}
+.tl li::after{content:"";position:absolute;left:50%;width:1px;height:14px;background:var(--rule)}
+.tl li.up::after{bottom:calc(50% + 4px)}.tl li.dn::after{top:calc(50% + 4px)}
+.tl .c{position:absolute;left:50%;transform:translateX(-50%);width:calc(200% - 14px);text-align:center;line-height:1.3}
+.tl li.up .c{bottom:calc(50% + 22px)}.tl li.dn .c{top:calc(50% + 22px)}
+.tl .y{display:block;font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-bottom:2px}
+.tl b{display:block;font-weight:500;font-size:13.5px}
+.tl .d{display:block;font-size:12px;color:var(--graphite)}
 .glance{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
 .glance div{padding:4px 0 18px;font-size:14px}
 .glance dt{font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:6px}
@@ -139,12 +150,20 @@ footer .grid{border-top:1px solid var(--rule);padding-top:20px;align-items:basel
 footer .c1{grid-column:1/7}footer .c3{grid-column:7/13;text-align:right}
 
 @media (max-width:1000px){
+  .tl{display:block;height:auto;padding:18px 0 8px 22px}
+  .tl::before{left:5px;right:auto;top:18px;bottom:22px;border-top:0;border-left:1px solid var(--charcoal)}
+  .tl li{padding-bottom:14px}
+  .tl li::before{left:-20px;top:6px;margin:0}
+  .tl li::after{display:none}
+  .tl li .c{position:static;transform:none;width:auto;text-align:left}
+  .tl .y{display:inline;margin-right:8px}.tl b{display:inline}
+}
+@media (max-width:1000px){
   .wrap{padding:0 16px}
   nav .links{display:none}nav .who{grid-column:1/8}nav .rev{grid-column:8/13}
   .about .left,.label,.lead,.doing,.work,.rec,.inv,.prop,.contact h2{grid-column:1/-1}
   .about .left{padding-bottom:8px}
   .figure-att{grid-column:1/-1;margin:8px 0 28px}
-  #lifeline{height:64px}
   .glance{grid-template-columns:1fr 1fr;gap:0 16px}
   .lead{margin-top:14px}
   .doing,.rec{grid-template-columns:1fr}
@@ -189,7 +208,7 @@ nav .menu{display:none;justify-self:end;font-size:12px;letter-spacing:.04em;back
 <nav id="nav"><div class="wrap grid">
   <a class="who" href="#">Ramanjit Singh</a>
   <div class="links"><a href="#work">Work</a><a href="#research">Research</a><a href="#inside">Systems</a><a href="#contact">Contact</a><a href="https://github.com/ramanjitsingh-hub/ramanjitsingh-hub.github.io">Code</a><a href="assets/Ramanjit_Singh_CV.pdf" download>CV</a></div>
-  <span class="rev mono">rev. 2026.11.30</span>
+  <span class="rev mono">rev. 2026.12.01</span>
 </div></nav>
 
 <header class="about" id="about"><div class="wrap grid">
@@ -211,7 +230,20 @@ nav .menu{display:none;justify-self:end;font-size:12px;letter-spacing:.04em;back
   </figure>
 </div>
   <div class="strip"><div class="wrap">
-    <svg id="lifeline" role="img" aria-label="Timeline from 2004 to 2027"></svg>
+    <ol class="tl" aria-label="Timeline, 2004 to 2027">
+      <li class="up"><div class="c"><span class="y">2004</span><b>Born in Phuket</b><span class="d">Thailand. Raised in Punjab, India</span></div></li>
+      <li class="dn"><div class="c"><span class="y">2010</span><b>First laptop at 6</b><span class="d">Broke it, then fixed it in secret</span></div></li>
+      <li class="up"><div class="c"><span class="y">2015</span><b>Taught myself Java</b><span class="d">At 11, from free tutorials</span></div></li>
+      <li class="dn"><div class="c"><span class="y">2016</span><b>First online store</b><span class="d">Home linen on Amazon, with my mother</span></div></li>
+      <li class="up"><div class="c"><span class="y">2017</span><b>School band</b><span class="d">Cut at trials, later led the trumpets</span></div></li>
+      <li class="dn"><div class="c"><span class="y">2018</span><b>Computer Olympiad</b><span class="d">State rank 2, Silverzone</span></div></li>
+      <li class="up"><div class="c"><span class="y">2020</span><b>Online stores at 16</b><span class="d">Fragrance store with 10,000+ perfumes</span></div></li>
+      <li class="dn"><div class="c"><span class="y">2021</span><b>CSE diploma at LPU</b><span class="d">Skipped classes 11 and 12</span></div></li>
+      <li class="up"><div class="c"><span class="y">2023</span><b>Pink Parcel</b><span class="d">Hostel period-kit delivery, 300+ orders</span></div></li>
+      <li class="dn"><div class="c"><span class="y">2025</span><b>FemoraAI</b><span class="d">Women's health app, 4,600+ users</span></div></li>
+      <li class="up"><div class="c"><span class="y">2026</span><b>Luna</b><span class="d">AI executive assistant for founders</span></div></li>
+      <li class="dn future"><div class="c"><span class="y">2027</span><b>B.Tech, LPU</b><span class="d">Expected June 2027</span></div></li>
+    </ol>
     <dl class="glance">
     <div><dt>now</dt><dd><b>Luna</b>, co-founder</dd></div>
     <div><dt>before</dt><dd><b>FemoraAI</b>, co-founder</dd></div>
@@ -397,7 +429,6 @@ nav .menu{display:none;justify-self:end;font-size:12px;letter-spacing:.04em;back
 <script src="assets/navmenu.js"></script>
 <script src="assets/hero-kalman.js"></script>
 <script src="assets/glyphs.js"></script>
-<script src="assets/lifeline.js"></script>
 <script src="assets/filter.js"></script>
 <script src="assets/home-fig1.js"></script>
 <script>
